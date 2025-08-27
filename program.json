@@ -1,0 +1,506 @@
+{
+  "version": "2.1",
+  "sessionTitles": {
+    "1": "Snatch + Upper Push",
+    "2": "Clean & Jerk + Lower Pull",
+    "3": "Power Snatch + Upper Pull",
+    "4": "Power Clean + Lower Push",
+    "5": "Squat + Full Body"
+  },
+  "sessions": {
+    "1": [
+      {
+        "name": "Snatch from Blocks (Above Knee)",
+        "sets": "6x3",
+        "cat": "snatch_main",
+        "base": "sn1",
+        "cues": [
+          "finish tall",
+          "bar close",
+          "pull under"
+        ]
+      },
+      {
+        "name": "Snatch Balance",
+        "sets": "5x2",
+        "cat": "sn_balance",
+        "base": "sn1",
+        "cues": [
+          "punch down",
+          "fast feet"
+        ]
+      },
+      {
+        "name": "Snatch Pull",
+        "sets": "4x3",
+        "cat": "sn_pull",
+        "base": "sn1",
+        "variants": [
+          "sn_pull",
+          "sn_pull_pause",
+          "deficit_deadlift"
+        ],
+        "cues": [
+          "stay over bar",
+          "finish extension"
+        ]
+      },
+      {
+        "name": "Overhead Squat",
+        "sets": "4x5",
+        "tip": "Light\u2013moderate, control, depth"
+      }
+    ],
+    "2": [
+      {
+        "name": "Clean + Front Squat + Jerk (Complex)",
+        "sets": "6x2",
+        "cat": "complex_cj",
+        "base": "cj1",
+        "cues": [
+          "tall clean",
+          "front rack",
+          "move feet"
+        ]
+      },
+      {
+        "name": "Jerk Balance / Tall Jerk",
+        "sets": "4x3",
+        "cat": "jerk_balance",
+        "base": "cj1",
+        "cues": [
+          "drop under",
+          "front foot first"
+        ]
+      },
+      {
+        "name": "Clean Pull",
+        "sets": "4x3",
+        "cat": "cl_pull",
+        "base": "cj1",
+        "variants": [
+          "cl_pull",
+          "cl_deadlift"
+        ],
+        "cues": [
+          "push from floor",
+          "knees back"
+        ]
+      },
+      {
+        "name": "Front Squat (2s Pause)",
+        "sets": "5x3",
+        "cat": "fsq",
+        "base": "fs1",
+        "cues": [
+          "elbows high",
+          "midfoot"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "name": "Power Snatch",
+        "sets": "6x2",
+        "cat": "snatch_power",
+        "base": "sn1",
+        "cues": [
+          "quiet feet",
+          "receive strong"
+        ]
+      },
+      {
+        "name": "No-Feet Snatch",
+        "sets": "5x2",
+        "cat": "complex_sn",
+        "base": "sn1",
+        "cues": [
+          "finish then drop",
+          "vertical pull"
+        ]
+      },
+      {
+        "name": "Snatch Pull (Pause @ Knee)",
+        "sets": "4x3",
+        "cat": "sn_pull_pause",
+        "base": "sn1",
+        "cues": [
+          "pause tight lats",
+          "sweep in"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "name": "Power Clean + Push Jerk",
+        "sets": "6x2",
+        "cat": "cj_power",
+        "base": "cj1",
+        "cues": [
+          "fast elbows",
+          "dip straight",
+          "punch overhead"
+        ]
+      },
+      {
+        "name": "Tall Jerk (Forehead Level)",
+        "sets": "5x3",
+        "cat": "tall_jerk",
+        "base": "cj1",
+        "cues": [
+          "drop body",
+          "front heel down"
+        ]
+      },
+      {
+        "name": "Clean Deadlift",
+        "sets": "4x4",
+        "cat": "cl_deadlift",
+        "base": "cj1",
+        "cues": [
+          "push floor",
+          "back tight"
+        ]
+      },
+      {
+        "name": "Back Squat",
+        "sets": "5x4",
+        "cat": "bsq_day4",
+        "base": "bs1",
+        "cues": [
+          "brace",
+          "drive up"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "name": "Snatch Complex (Pull + Snatch + OHS)",
+        "sets": "5x2",
+        "cat": "complex_sn",
+        "base": "sn1",
+        "cues": [
+          "finish + pull under",
+          "stay stacked"
+        ]
+      },
+      {
+        "name": "Clean & Jerk \u2014 Singles",
+        "sets": "6x1",
+        "cat": "cj_main",
+        "base": "cj1",
+        "cues": [
+          "meet the bar",
+          "split long",
+          "lock elbows"
+        ]
+      },
+      {
+        "name": "Back Squat \u2014 Heavy",
+        "sets": "5-6x2-3",
+        "cat": "bsq_day5",
+        "base": "bs1",
+        "cues": [
+          "brace hard",
+          "drive knees out"
+        ]
+      },
+      {
+        "name": "Snatch-Grip Deadlift",
+        "sets": "4x4",
+        "cat": "sgd_deadlift",
+        "base": "sn1",
+        "cues": [
+          "lats on",
+          "bar to hips"
+        ]
+      }
+    ]
+  },
+  "percentMap": {
+    "snatch_main": [
+      [
+        65,
+        70
+      ],
+      [
+        70,
+        80
+      ],
+      [
+        82,
+        90
+      ]
+    ],
+    "snatch_power": [
+      [
+        70,
+        70
+      ],
+      [
+        75,
+        80
+      ],
+      [
+        80,
+        85
+      ]
+    ],
+    "sn_balance": [
+      [
+        60,
+        60
+      ],
+      [
+        65,
+        70
+      ],
+      [
+        70,
+        70
+      ]
+    ],
+    "sn_pull": [
+      [
+        90,
+        90
+      ],
+      [
+        95,
+        100
+      ],
+      [
+        105,
+        105
+      ]
+    ],
+    "sn_pull_pause": [
+      [
+        85,
+        85
+      ],
+      [
+        95,
+        95
+      ],
+      [
+        100,
+        100
+      ]
+    ],
+    "complex_sn": [
+      [
+        60,
+        60
+      ],
+      [
+        65,
+        70
+      ],
+      [
+        70,
+        75
+      ]
+    ],
+    "cj_main": [
+      [
+        65,
+        70
+      ],
+      [
+        70,
+        80
+      ],
+      [
+        82,
+        90
+      ]
+    ],
+    "cj_power": [
+      [
+        70,
+        70
+      ],
+      [
+        75,
+        80
+      ],
+      [
+        80,
+        85
+      ]
+    ],
+    "jerk_balance": [
+      [
+        60,
+        60
+      ],
+      [
+        65,
+        65
+      ],
+      [
+        70,
+        70
+      ]
+    ],
+    "tall_jerk": [
+      [
+        55,
+        60
+      ],
+      [
+        55,
+        60
+      ],
+      [
+        60,
+        60
+      ]
+    ],
+    "cl_pull": [
+      [
+        95,
+        95
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        105,
+        105
+      ]
+    ],
+    "cl_deadlift": [
+      [
+        90,
+        90
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        108,
+        110
+      ]
+    ],
+    "complex_cj": [
+      [
+        65,
+        70
+      ],
+      [
+        70,
+        75
+      ],
+      [
+        80,
+        85
+      ]
+    ],
+    "fsq": [
+      [
+        70,
+        70
+      ],
+      [
+        75,
+        80
+      ],
+      [
+        85,
+        85
+      ]
+    ],
+    "bsq_day4": [
+      [
+        75,
+        80
+      ],
+      [
+        75,
+        80
+      ],
+      [
+        85,
+        90
+      ]
+    ],
+    "bsq_day5": [
+      [
+        75,
+        75
+      ],
+      [
+        80,
+        85
+      ],
+      [
+        85,
+        90
+      ]
+    ],
+    "sgd_deadlift": [
+      [
+        90,
+        90
+      ],
+      [
+        95,
+        95
+      ],
+      [
+        100,
+        100
+      ]
+    ],
+    "deficit_deadlift": [
+      [
+        95,
+        95
+      ],
+      [
+        95,
+        100
+      ],
+      [
+        100,
+        100
+      ]
+    ]
+  },
+  "phases": [
+    {
+      "name": "Foundation",
+      "focus": "Volume / Technique",
+      "weeks": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Strength / Power",
+      "focus": "Intensity / Strength",
+      "weeks": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Peak / Integration",
+      "focus": "Heavy Singles / Specificity",
+      "weeks": [
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ]
+}

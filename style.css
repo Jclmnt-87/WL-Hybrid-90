@@ -1,0 +1,61 @@
+:root{
+  --bg:#0b0f14; --panel:#121821; --muted:#8893a0; --text:#eaf0f6;
+  --accent:#6dd3ff; --accent2:#7dfab2; --ring:rgba(109,211,255,.35);
+  --border:rgba(255,255,255,.08);
+}
+:root.light{
+  --bg:#f6f8fb; --panel:#ffffff; --muted:#616b76; --text:#101418;
+  --accent:#0077cc; --accent2:#0aaa6d; --ring:rgba(0,119,204,.25);
+  --border:rgba(0,0,0,.1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+.app{max-width:1100px;margin:0 auto;padding:12px}
+.topbar{position:sticky;top:0;background:rgba(11,15,20,.9);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center;padding:10px 6px}
+:root.light .topbar{background:rgba(255,255,255,.85)}
+.brand{font-weight:800;letter-spacing:.3px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{background:transparent;border:1px solid var(--border);border-radius:12px;padding:8px 10px;color:var(--text);cursor:pointer}
+.tab.active,.tab:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring);outline:none}
+.tab.ghost{border-color:var(--border);}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--border);border-radius:16px;padding:12px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.kpi{flex:1 1 120px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+.k{font-size:12px;color:var(--muted)} .v{font-weight:800}
+.lbl{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+input,select,button,textarea{background:#0d141c;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:16px}
+:root.light input,:root.light select,:root.light button,:root.light textarea{background:#f3f6fa;color:#101418}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--ring);outline:none}
+.btn{cursor:pointer;font-weight:700;background:linear-gradient(180deg,#0c2a38,#0a1f2a);border-color:rgba(109,211,255,.45)}
+:root.light .btn{background:linear-gradient(180deg,#f0f6ff,#e8eef5)}
+.btn.ghost{background:transparent;border-color:var(--border)}
+.smallbtn{padding:8px 8px}
+.hint{color:var(--muted);font-size:12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px}
+.session .lift{padding:10px;border:1px dashed var(--border);border-radius:10px;margin:10px 0}
+.session .lift h4{margin:0 0 6px;font-size:16px}
+.small{font-size:12px;color:var(--muted)}
+.notes{width:100%;min-height:96px}
+.divider{height:1px;background:var(--border);margin:10px 0}
+.table{overflow:auto;border:1px solid var(--border);border-radius:10px}
+.table table{width:100%;border-collapse:collapse}
+.table th,.table td{border-bottom:1px solid var(--border);padding:8px;text-align:left}
+.table th{font-size:12px;color:var(--muted)}
+.flex1{flex:1 1 320px}
+.weeks{grid-template-columns:repeat(3, 1fr)}
+.week-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px}
+.week-card h3{margin:6px 0 8px}
+.week-card .day{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--border);padding:6px 0}
+.week-card .day:first-child{border-top:none}
+.badge{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.cues{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cue{font-size:12px;border:1px solid var(--border);border-radius:8px;padding:4px 6px;cursor:pointer}
+.cue.active{border-color:var(--accent)}
+.plateviz{display:flex;gap:12px;align-items:flex-end;min-height:80px;border:1px dashed var(--border);border-radius:12px;padding:8px}
+.plate-stack{display:flex;gap:4px;align-items:flex-end}
+.plate{width:12px;border:1px solid var(--border);background:var(--accent);height:20px;border-radius:3px}
+.plate.small{height:12px}

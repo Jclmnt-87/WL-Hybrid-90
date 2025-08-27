@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>WL Hybrid — 90‑Day Planner</title>
+  <meta name="description" content="Olympic Weightlifting + Hypertrophy hybrid 90-day planner with percent-based loads, logging, plate math, warmups, PWA offline support."/>
+  <link rel="manifest" href="assets/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <noscript>This app needs JavaScript to run.</noscript>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">WL Hybrid</div>
+      <nav class="tabs" role="tablist" aria-label="Main navigation">
+        <button class="tab active" data-tab="plan" aria-selected="true">Plan</button>
+        <button class="tab" data-tab="program">Program</button>
+        <button class="tab" data-tab="settings">Settings</button>
+        <button class="tab" data-tab="tools">Tools</button>
+        <button class="tab" data-tab="export">Export</button>
+        <button class="tab" data-tab="about">About</button>
+      </nav>
+      <div class="top-actions">
+        <button id="themeToggle" class="tab ghost" title="Toggle theme">Theme</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="tab-plan" class="panel active">
+        <div class="row">
+          <div>
+            <label class="lbl">Week</label>
+            <input id="week" type="number" min="1" max="12" value="1"/>
+          </div>
+          <div>
+            <label class="lbl">Day</label>
+            <select id="day"></select>
+          </div>
+          <div class="row">
+            <button id="jumpToday" class="btn ghost">Jump to Today</button>
+            <button id="deloadToggle" class="btn ghost smallbtn">Deload Helper</button>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="k">Phase</div><div id="phaseName" class="v">—</div></div>
+          <div class="kpi"><div class="k">Focus</div><div id="phaseFocus" class="v">—</div></div>
+          <div class="kpi"><div class="k">Completion</div><div id="progress" class="v">0%</div></div>
+        </div>
+
+        <div id="session" class="session"></div>
+
+        <div class="divider"></div>
+        <div class="row">
+          <div class="card flex1">
+            <h3>Session Notes</h3>
+            <textarea id="notes" class="notes" placeholder="Timing, cues, bar speed…"></textarea>
+            <div class="row">
+              <button id="saveNotes" class="btn">Save Notes</button>
+              <button id="clearNotes" class="btn ghost">Clear</button>
+            </div>
+          </div>
+          <div class="card flex1">
+            <h3>Video / Link</h3>
+            <input id="videoLink" placeholder="Paste a video link or any text" />
+            <div class="row">
+              <button id="saveVideo" class="btn ghost">Save Link</button>
+              <button id="openVideo" class="btn ghost">Open</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-program" class="panel">
+        <h2>12‑Week Grid</h2>
+        <div id="programGrid" class="grid weeks"></div>
+      </section>
+
+      <section id="tab-settings" class="panel">
+        <h2>Settings</h2>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Lifting Numbers</h3>
+            <label class="lbl">Snatch 1RM</label><input id="sn1" type="number" inputmode="decimal" placeholder="e.g., 100">
+            <label class="lbl">Clean &amp; Jerk 1RM</label><input id="cj1" type="number" inputmode="decimal" placeholder="e.g., 130">
+            <label class="lbl">Back Squat 1RM</label><input id="bs1" type="number" inputmode="decimal" placeholder="e.g., 180">
+            <label class="lbl">Front Squat 1RM</label><input id="fs1" type="number" inputmode="decimal" placeholder="e.g., 160">
+            <label class="lbl">Units</label>
+            <select id="units"><option value="lb">lb</option><option value="kg">kg</option></select>
+            <label class="lbl">Rounding increment</label>
+            <select id="round"><option value="2.5">2.5</option><option value="5">5</option><option value="1">1</option></select>
+            <label class="lbl">Start Date</label><input id="startDate" type="date">
+            <label class="lbl">Deload Weeks 4 &amp; 8</label><select id="deload"><option value="on">On</option><option value="off">Off</option></select>
+            <div class="row">
+              <button id="saveSettings" class="btn">Save</button>
+              <button id="resetAll" class="btn ghost">Reset All</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Equipment & Plate Math</h3>
+            <label class="lbl">Bar Weight</label><input id="barWeight" type="number" value="45">
+            <label class="lbl">Available Plate Pairs (comma-separated)</label>
+            <input id="plates" type="text" value="45,35,25,10,5,2.5">
+            <p class="hint">Example (kg): <code>25,20,15,10,5,2.5,1.25,0.5</code></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-tools" class="panel">
+        <h2>Tools</h2>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Warm-up / Ramp Calculator</h3>
+            <label class="lbl">Top Set Load</label><input id="topSetLoad" type="number">
+            <label class="lbl">Scheme (percent steps)</label>
+            <input id="rampScheme" type="text" value="bar,40,55,70,80,90,100">
+            <div class="row"><button id="buildRamp" class="btn">Build Warm-up</button></div>
+            <div id="rampTable" class="table"></div>
+          </div>
+
+          <div class="card">
+            <h3>Rest Timer</h3>
+            <label class="lbl">Rest Seconds</label><input id="restSeconds" type="number" value="120">
+            <div class="row">
+              <button id="startTimer" class="btn">Start</button>
+              <button id="stopTimer" class="btn ghost">Stop</button>
+            </div>
+            <div id="timerDisplay" class="timer">02:00</div>
+            <p class="hint">Haptics: we’ll vibrate at 15s left and at 0.</p>
+          </div>
+
+          <div class="card">
+            <h3>Plate Breakdown</h3>
+            <label class="lbl">Target Load</label><input id="targetLoad" type="number" placeholder="e.g., 185">
+            <div class="row"><button id="calcPlates" class="btn">Calculate</button></div>
+            <div id="plateViz" class="plateviz"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-export" class="panel">
+        <h2>Export</h2>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Backup / Restore</h3>
+            <button id="exportData" class="btn ghost">Export JSON</button>
+            <input id="importFile" type="file" accept="application/json" style="display:none">
+            <button id="importData" class="btn ghost">Import JSON</button>
+            <p class="hint">Backs up settings, completion, and notes.</p>
+          </div>
+          <div class="card">
+            <h3>Calendar (.ics) — 12 Weeks</h3>
+            <button id="exportICS" class="btn">Download Calendar</button>
+            <p class="hint">Creates events from your start date for each training day.</p>
+          </div>
+          <div class="card">
+            <h3>Training Log (CSV)</h3>
+            <button id="exportCSV" class="btn ghost">Export CSV</button>
+            <p class="hint">Set checkboxes and notes are included.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-about" class="panel">
+        <h2>About</h2>
+        <p>Olympic weightlifting + hypertrophy hybrid plan. Percent-based progression with optional deloads, plate math, warmups, and PWA offline support.</p>
+        <ul>
+          <li>Built to host on GitHub Pages / Netlify / Vercel.</li>
+          <li>100% client-side. No accounts. Your data stays on-device.</li>
+        </ul>
+        <p class="small">Version: 2.1 • MIT License</p>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="assets/app.js"></script>
+  <script>
+    if('serviceWorker' in navigator){
+      window.addEventListener('load', ()=>{
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
